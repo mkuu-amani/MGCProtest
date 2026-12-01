@@ -45,6 +45,9 @@
       font-weight: 500;
       -webkit-font-smoothing: antialiased;
       line-height: 1.55;
+      overflow-x: hidden;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
       background: #050810;
       background-image:
         radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 180, 255, .18), transparent 50%),
@@ -73,15 +76,17 @@
       background: radial-gradient(circle at 20% 30%, transparent 0%, rgba(5, 8, 16, .4) 70%);
       z-index: 0;
     }
-    .shell { position: relative; z-index: 1; width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
+    .shell { position: relative; z-index: 1; width: min(1280px, calc(100% - 40px)); margin: 0 auto; }
 
     header {
       min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       border-bottom: 1px solid var(--line);
-      gap: 20px;
+      gap: 12px 20px;
+      padding: 10px 0;
     }
     .brand {
       font-family: var(--heading);
@@ -91,13 +96,20 @@
       text-transform: uppercase;
       color: var(--neon);
       text-shadow: 0 0 12px var(--neon-glow);
+      text-decoration: none;
+      flex-shrink: 0;
     }
     .top-note {
       color: var(--muted);
       font-size: 11px;
-      letter-spacing: .24em;
+      letter-spacing: .18em;
       text-transform: uppercase;
       font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      justify-content: flex-end;
     }
 
     .intro {
@@ -330,20 +342,64 @@
 
     @media (max-width: 900px) {
       .artist-block { grid-template-columns: 1fr; gap: 32px; }
-      .portrait-wrap { max-width: 320px; }
+      .portrait-wrap { max-width: 320px; margin: 0 auto; }
       .gallery { column-count: 2; column-gap: 14px; }
     }
     @media (max-width: 600px) {
-      .shell { width: min(100% - 32px, 100%); }
-      header { min-height: 60px; }
-      .top-note { font-size: 9px; }
-      .intro { padding: 40px 0 32px; }
+      .shell { width: calc(100% - 24px); }
+      header {
+        min-height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 0;
+      }
+      .top-note {
+        font-size: 10px;
+        letter-spacing: .12em;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px 10px;
+      }
+      .top-note a {
+        padding: 6px 10px !important;
+        margin: 0 !important;
+        font-size: 10px;
+      }
+      .intro { padding: 32px 0 24px; }
+      .eyebrow { letter-spacing: .28em; font-size: 10px; }
+      h1 { font-size: clamp(28px, 8vw, 42px); letter-spacing: .03em; }
+      .series-title { letter-spacing: .04em; font-size: clamp(20px, 5.5vw, 28px); }
+      .series-meta {
+        flex-wrap: wrap;
+        gap: 8px;
+        letter-spacing: .12em;
+        font-size: 11px;
+      }
       .gallery { column-count: 1; }
-      .photo { margin-bottom: 16px; }
-      .lightbox { padding: 5vh 10px; }
-      .prev { left: 6px; }
-      .next { right: 6px; }
-      footer { flex-direction: column; gap: 8px; font-size: 9px; }
+      .photo { margin-bottom: 18px; }
+      .photo figcaption { flex-wrap: wrap; gap: 6px; font-size: 11px; }
+      .lightbox { padding: 4vh 8px; }
+      .lightbox img { max-width: 96vw; max-height: 78vh; }
+      .lightbox figcaption { font-size: 11px; letter-spacing: .12em; padding-top: 10px; }
+      .prev { left: 4px; width: 40px; height: 40px; }
+      .next { right: 4px; width: 40px; height: 40px; }
+      .close { top: 12px; right: 12px; font-size: 28px; }
+      footer {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 10px;
+        letter-spacing: .12em;
+        text-align: left;
+      }
+      .bio { font-size: 16px; }
+      .neon-player { padding: 16px; margin-top: 28px; }
+      .station-name { font-size: 11px; letter-spacing: .12em; }
+    }
+    @media (max-width: 400px) {
+      .shell { width: calc(100% - 16px); }
+      .brand { font-size: 12px; letter-spacing: .24em; }
+      .top-note { font-size: 9px; letter-spacing: .1em; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -453,7 +509,9 @@
     }
     @media (max-width: 600px) {
       .volume-wrap { display: none; }
-      .station-name { font-size: 11px; }
+      .station-name { font-size: 11px; letter-spacing: .1em; }
+      .now-playing { font-size: 12px; }
+      .neon-player { max-width: 100%; }
     }
   </style>
 </head>
@@ -462,9 +520,9 @@
     <header>
       <a class="brand" href="#">Mkuu Amani</a>
       <div class="top-note">
-        <a href="events.html" target="_blank" rel="noopener" style="color:var(--neon);text-decoration:none;margin-right:12px;border:1px solid var(--neon);padding:5px 10px;letter-spacing:.2em;">Events</a>
-        <a href="comments.html" target="_blank" rel="noopener" style="color:var(--neon);text-decoration:none;margin-right:16px;border:1px solid var(--neon);padding:5px 10px;letter-spacing:.2em;">Comments</a>
-        Documentary Photography
+        <a href="events.html" target="_blank" rel="noopener" style="color:var(--neon);text-decoration:none;border:1px solid var(--neon);padding:5px 10px;letter-spacing:.16em;">Events</a>
+        <a href="comments.html" target="_blank" rel="noopener" style="color:var(--neon);text-decoration:none;border:1px solid var(--neon);padding:5px 10px;letter-spacing:.16em;">Comments</a>
+        <span>Documentary Photography</span>
       </div>
     </header>
 
